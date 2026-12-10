@@ -5,6 +5,7 @@ import json, pathlib, shutil
 R = pathlib.Path(__file__).resolve().parent
 SITE = R / 'site'
 CUR = (R / 'shared' / 'cursor.js').read_text().replace('</script', '<\\/script')
+ANALYTICS = (R / 'shared' / 'analytics.js').read_text().replace('</script', '<\\/script')
 
 PAGES = {
     'super-slikk.html': (R / 'super-slikk/dist/Super Slikk case study.html', {}, ''),
@@ -18,7 +19,8 @@ PAGES = {
 
 def inject(html, opts, css):
     tag = (f'<script>window.__cursorOpts={json.dumps(opts)};</script>'
-           f'<script>{CUR}</script>' + (f'<style>{css}</style>' if css else ''))
+           f'<script>{CUR}</script>'
+           f'<script>{ANALYTICS}</script>' + (f'<style>{css}</style>' if css else ''))
     assert html.count('</head>') == 1
     return html.replace('</head>', tag + '</head>')
 
