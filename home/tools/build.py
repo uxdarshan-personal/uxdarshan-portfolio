@@ -24,6 +24,8 @@ def build(mode):
     vendor = '\n'.join(f'<script src="https://cdn.jsdelivr.net/npm/{pkg}@{ver(pkg)}/{p}"></script>' for pkg, p in VENDOR)
   # the shared portfolio cursor (also injected into the case-study pages)
   vendor += '\n<script>' + (ROOT.parent/'shared'/'cursor.js').read_text().replace('</script', '<\\/script') + '</script>'
+  # Vercel Web Analytics
+  vendor += '\n<script>' + (ROOT.parent/'shared'/'analytics.js').read_text().replace('</script', '<\\/script') + '</script>'
   css = (SRC/'styles.css').read_text()
   for f in ('paint.webp',):
     css = css.replace(f'url("{f}")', f'url("data:image/webp;base64,{b64(SRC/f)}")')
