@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shop the look · Darshan H S</title>
+<meta name="description" content="Case study: designing Shop the look on Slikk, a mix-and-match way to shop, from a low-effort experiment to a main feature of the app.">
+<meta name="theme-color" content="#EFEFEC">
+<!--@FONTS@-->
+<style>/*@CSS@*/</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+<header class="bar">
+  <a class="bar-name" href="index.html" aria-label="Darshan H S, back to all work"><span class="bar-back" aria-hidden="true">←</span>Darshan H S</a>
+  <span class="bar-crumb" id="crumb">Shop the look</span>
+</header>
+
+<main id="top">
+
+<!-- Hero: the phase 2 dial, playable -->
+<section class="hero" data-crumb="Shop the look">
+  <div class="hero-in wrap">
+    <div class="hero-txt">
+      <p class="eyebrow"><span>Project 02</span><span>Slikk</span></p>
+      <h1 class="hero-title"><span class="ht">Shop</span> <span class="ht">the <em>look</em></span></h1>
+      <p class="hero-sub">Designing a mix-and-match way to shop on Slikk, end to end. It started as a small experiment and grew into a main feature of the app.</p>
+      <p class="hero-try" aria-hidden="true"><span>Spin the dial. Add the look.</span><svg width="34" height="14" viewBox="0 0 34 14"><path d="M1 7h30M25 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p>
+    </div>
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <div class="st-top">
+          <span class="st-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="st-ic st-bag" role="status" aria-label="Bag: 0 pieces"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 6.5h10l-.8 9H4.8z M6.5 6.5V5a2.5 2.5 0 015 0v1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b class="st-badge">0</b></span>
+        </div>
+        <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Collection dial. Use the arrow keys to spin it." aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="Office slayers">
+          <div class="dial-ring" aria-hidden="true"></div>
+          <div class="dial-body" aria-hidden="true">
+            <div class="dial-rim"><div class="dial-win"><div class="dial-tex"><i></i><i></i></div><div class="dial-shade"></div><span class="dial-name">Office slayers</span></div></div>
+            <span class="dial-touch"></span>
+          </div>
+        </div>
+        <p class="dial-hint" aria-hidden="true">Spin the dial</p>
+        <div class="look" aria-live="polite"></div>
+        <button class="st-add" type="button"><span class="st-add-in">Add entire look</span></button>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <clipPath id="barrel" clipPathUnits="objectBoundingBox"><path d="M0.07,0.03 Q0.5,0.17 0.93,0.03 Q0.995,0.01 1,0.16 L1,0.76 Q1,0.9 0.93,0.92 Q0.5,1.05 0.07,0.92 Q0,0.9 0,0.76 L0,0.16 Q0.005,0.01 0.07,0.03 Z"/></clipPath>
+      </defs></svg>
+    </div>
+  </div>
+  <div class="hero-meta wrap">
+    <dl>
+      <div><dt>Role</dt><dd>Product designer</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Platform</dt><dd>iOS &amp; Android</dd></div>
+      <div><dt>Shipped</dt><dd>In two phases</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Why: the feed that all looks the same -->
+<section class="feed" id="feed" data-crumb="Why">
+  <div class="feed-stage">
+    <div class="feed-cols" aria-hidden="true"></div>
+    <div class="feed-odd" aria-hidden="true"><div class="odd-card"></div></div>
+    <div class="feed-copy">
+      <div class="fc-a"><p class="fc fc1">Most fashion apps look like this.</p><p class="fc fc2">Banners. Product cards. More banners.</p></div>
+      <p class="fc fc3">We wanted to try something different. Something closer to a game.</p>
+    </div>
+  </div>
+</section>
+
+<!-- The idea -->
+<section class="idea wrap" data-crumb="The idea">
+  <p class="k rv">The idea</p>
+  <h2 class="idea-q" data-reveal>What if people could <span class="pop">mix</span> and <span class="pop">match</span> a look, then <span class="pop">shop</span> it?</h2>
+  <div class="idea-row">
+    <div class="idea-txt">
+      <p class="lead rv">It came up during the Super Slikk redesign. We wanted something different in the shopping experience, something a bit gamified.</p>
+      <p class="body rv">Fashion commerce is mostly banners and product cards. So we tried a new idea: pick a style, swap the pieces, and shop the look you put together.</p>
+    </div>
+    <figure class="idea-phone rv">
+      <div class="dev dev-s"><div class="screen"><video class="vid" src="media/play-intro.mp4" muted loop playsinline preload="auto" aria-label="The Slikk Play intro"></video></div></div>
+      <figcaption>Slikk Play, the feature’s own intro</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Phase 1 scope -->
+<section class="scope wrap" data-crumb="Phase 1">
+  <p class="k rv">Phase 1</p>
+  <h2 class="h2" data-reveal>We started small, on purpose</h2>
+  <p class="lead rv scope-lead">We took this on as a low-effort project. The first version did three things, and left one out.</p>
+  <ol class="scope-list">
+    <li class="sc"><span class="sc-n">01</span><b>Switch collections</b><p>One tap moves to the next style, and the whole look changes with it.</p></li>
+    <li class="sc"><span class="sc-n">02</span><b>Swipe styles</b><p>Swipe a row to change just the top, the bottom or the shoes.</p></li>
+    <li class="sc"><span class="sc-n">03</span><b>View the product</b><p>Tap any piece to open its product page.</p></li>
+    <li class="sc sc-no"><span class="sc-n">04</span><b><s>Shop the look from here</s></b><p>Not yet. Adding to the bag happened on the full product page, one piece at a time.</p></li>
+  </ol>
+</section>
+
+<!-- The process: mess to order -->
+<section class="mess" id="mess" data-crumb="The process">
+  <div class="mess-stage">
+    <div class="mess-head wrap">
+      <p class="k">The process</p>
+      <h2 class="h2">The mess, before the system</h2>
+    </div>
+    <div class="desk wrap">
+      <figure class="art a-roxie"><div class="dev dev-xs"><div class="screen"><img src="img/explore-roxie.webp" alt="Early exploration: Roxie's pick for the week, with placeholder slots and an orange switcher" decoding="async"></div></div><figcaption>An early take: “Roxie’s pick for the week”, with a physical switcher for collections</figcaption></figure>
+      <figure class="art a-rec"><div class="dev dev-xs"><div class="screen"><video class="vid" src="media/explore-rec.mp4" muted loop playsinline preload="auto" aria-label="Early motion exploration with outfit cutouts"></video></div></div><figcaption>Playing with cutouts and motion</figcaption></figure>
+      <figure class="art a-sizes"><div class="dev dev-xs"><div class="screen"><img src="img/spec-sizes.webp" alt="Slot sizes: header 100, top 192 by 192, bottom 208 by 208, footwear 104 by 104, switcher 100" decoding="async"></div></div><figcaption>Sizing the slots: 192, 208 and 104</figcaption></figure>
+      <div class="art-col">
+        <figure class="art a-layouts"><img src="img/spec-layouts.webp" alt="Two layouts: Top plus Bottom plus Foot, and Dress plus Foot, with slot heights" decoding="async"><figcaption>Two layouts: Top + Bottom + Foot, or Dress + Foot</figcaption></figure>
+        <div class="art note-card a-dev"><span class="tag t-dev">Dev note</span><p>Aspect ratio is locked in 1:1 ratio. All images centered (Can follow Main proto screen for reference)</p></div>
+        <div class="art note-card a-hap"><span class="tag t-hap">Haptics</span><p>Haptic on swipe for each garment</p><p>Haptic when switching collection</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The system: the layout morph -->
+<section class="system wrap" id="system" data-crumb="The system">
+  <div class="sys-txt">
+    <p class="k rv">The system</p>
+    <h2 class="h2" data-reveal>Every look is a stack of slots</h2>
+    <p class="body rv">Header, top, bottom, footwear, then the switcher. A dress takes the space of a top and a bottom together, so the screen keeps the same rhythm either way.</p>
+    <div class="seg rv" role="group" aria-label="Layout">
+      <button type="button" class="on" aria-pressed="true" data-l="0">Top + Bottom + Foot</button>
+      <button type="button" aria-pressed="false" data-l="1">Dress + Foot</button>
+      <i class="seg-pill" aria-hidden="true"></i>
+    </div>
+    <p class="sys-rule rv"><b>1:1</b> Every product image sits in a square, centred. Cutouts from different brands still line up.</p>
+  </div>
+  <div class="sys-fig" aria-hidden="true">
+    <div class="stack">
+      <div class="blk s-head"><span>Header</span><i>100</i></div>
+      <div class="blk s-top"><img class="bi" data-g="top-shirt" alt=""><span>Top</span><i>160</i></div>
+      <div class="blk s-bot"><img class="bi" data-g="bot-jeans" alt=""><span>Bottom</span><i>208</i></div>
+      <div class="blk s-dress"><img class="bi" data-g="dress-green" alt=""><span>Dress</span><i>392</i></div>
+      <div class="blk s-foot"><img class="bi" data-g="shoe-white" alt=""><span>Footwear</span><i>88</i></div>
+      <div class="blk s-sw"><span>Switcher</span><i>100</i></div>
+      <div class="blk s-nav"><span>Gesture nav</span><i>20</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- Phase 1, screen by screen -->
+<section class="story" id="flow" data-crumb="Phase 1 · Getting in" aria-label="Phase 1, screen by screen">
+  <div class="story-in wrap">
+    <div class="story-phone" aria-hidden="true">
+      <div class="dev"><div class="screen">
+        <div class="scr" data-k="home"><img src="img/home-banner.webp" alt=""></div>
+        <div class="scr" data-k="intro"><video class="vid" data-same=".idea-phone .vid" muted loop playsinline preload="auto"></video></div>
+        <div class="scr" data-k="office"><img src="img/p1-office.webp" alt=""></div>
+        <div class="scr" data-k="swiped"><img src="img/p1-office-swiped.webp" alt=""></div>
+        <div class="scr" data-k="pdp"><img src="img/p1-pdp.webp" alt=""></div>
+        <div class="scr" data-k="added"><img src="img/p1-added.webp" alt=""></div>
+        <div class="hl"></div>
+      </div></div>
+    </div>
+    <div class="story-steps">
+      <p class="st-group">Getting in</p>
+      <article class="step" data-img="home" data-hl="44,508,632,408" data-crumb="Phase 1 · Getting in">
+        <h3>Found on Home</h3>
+        <p>Phase 1 lived behind a Slikk Play banner on the home page: “Mix &amp; Match your look”, then Explore styles.</p>
+      </article>
+      <article class="step" data-img="intro" data-mode="push" data-crumb="Phase 1 · Getting in">
+        <h3>Its own little intro</h3>
+        <p>Slikk Play had a short intro of its own, bright and fast, before the first look.</p>
+      </article>
+
+      <p class="st-group">The look</p>
+      <article class="step" data-img="office" data-mode="push" data-hl="140,268,440,1040" data-crumb="Phase 1 · The look">
+        <h3>A look is a stack</h3>
+        <p>Top, bottom and footwear, each centred in its own square. The collection name sits at the top.</p>
+      </article>
+      <article class="step" data-img="office" data-hl="44,1388,632,104" data-crumb="Phase 1 · The look">
+        <h3>Switch styles</h3>
+        <p>One button changes the whole collection, with a haptic as it switches.</p>
+      </article>
+      <article class="step" data-img="swiped" data-hl="8,270,704,396" data-crumb="Phase 1 · The look">
+        <h3>Swipe one piece at a time</h3>
+        <p>Each row swipes on its own, so you can keep the skirt and change the top. The next pieces peek in from the sides, and every swipe has a light haptic.</p>
+      </article>
+
+      <p class="st-group">Buying a piece</p>
+      <article class="step" data-img="pdp" data-mode="sheet" data-hl="36,1196,648,300" data-crumb="Phase 1 · Buying">
+        <h3>Tap a piece to see it</h3>
+        <p>Its product page opens with photos, sizes and the price. Adding to the bag happened here.</p>
+      </article>
+      <article class="step" data-img="added" data-hl="28,1250,664,116" data-crumb="Phase 1 · Buying">
+        <h3>One piece at a time</h3>
+        <p>Back on the look, a toast confirms it and the bag count goes up. Shopping a whole look meant doing this for every piece.</p>
+        <p class="why">That’s the part phase 2 set out to fix.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Try it: playable mix and match -->
+<section class="play" id="play" data-crumb="Try it" aria-label="Try mix and match">
+  <div class="play-in wrap">
+    <div class="play-txt">
+      <p class="k rv">Try it</p>
+      <h2 class="h2" data-reveal>Build a look</h2>
+      <p class="body rv">Swipe or drag any row to change that piece. Press the orange switcher to change the collection. A night out switches to the Dress + Foot layout.</p>
+      <div class="pstats rv">
+        <div><b id="pCount">48</b><span>looks in this collection</span></div>
+        <div><b id="pMade">1</b><span>looks you’ve made</span></div>
+      </div>
+      <p class="pnote rv">Demo with sample garments, built for this page.</p>
+    </div>
+    <div class="board">
+      <div class="b-card">
+        <div class="b-head">
+          <button class="b-arrow" type="button" data-d="-1" aria-label="Previous collection">‹</button>
+          <span class="b-name" aria-live="polite"><span class="b-name-in">Office slayers</span></span>
+          <button class="b-arrow" type="button" data-d="1" aria-label="Next collection">›</button>
+        </div>
+        <div class="b-rows"></div>
+        <div class="b-foot">
+          <button class="switcher" id="switchB" type="button" aria-label="Switch collection"><span class="sw-body"><span class="sw-roll"></span></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Phase 1 data -->
+<section class="data" id="data" data-crumb="Phase 1 results">
+  <div class="data-stage">
+    <div class="data-copy wrap">
+      <p class="k">About three months in</p>
+      <p class="d-line d0">Shop the look was converting better than the normal product page.</p>
+      <p class="d-line d1">But fewer than <b>8%</b> of people ever found it.</p>
+      <p class="d-line d2">And <b>90–95%</b> of the people who did, placed an order.</p>
+    </div>
+    <div class="data-fig" aria-hidden="true">
+      <div class="crowd"></div>
+      <svg class="gauge" viewBox="0 0 300 300">
+        <circle class="g-track" cx="150" cy="150" r="118"/>
+        <circle class="g-band" cx="150" cy="150" r="118" pathLength="100"/>
+        <circle class="g-fill" cx="150" cy="150" r="118" pathLength="100"/>
+      </svg>
+      <div class="g-label"><b>90–95%</b><span>placed an order</span></div>
+    </div>
+  </div>
+  <p class="data-after wrap rv">The idea worked. Most people just never got to it, and shopping a whole look meant opening every product page.</p>
+</section>
+
+<!-- Phase 2 -->
+<section class="p2 wrap" id="phase2" data-crumb="Phase 2">
+  <p class="k rv">Phase 2</p>
+  <h2 class="h2" data-reveal>So phase 2 was about shopping from it</h2>
+  <p class="lead rv p2-lead">We made it better and more intuitive, focused on one question: how do people shop from this? Almost everything changed.</p>
+  <ul class="p2-list">
+    <li class="p2i"><a href="#p2-entry"><span>01</span><b>Entry point</b><i>where people find it</i></a></li>
+    <li class="p2i"><a href="#p2-brand"><span>02</span><b>Branding</b><i>an identity of its own</i></a></li>
+    <li class="p2i"><a href="#p2-ftue"><span>03</span><b>FTUEs</b><i>first-time guidance</i></a></li>
+    <li class="p2i"><a href="#p2-live"><span>04</span><b>Interaction</b><i>how you mix, match and shop</i></a></li>
+    <li class="p2i"><a href="#p2-cut"><span>05</span><b>Product cutouts</b><i>backend systems that make them</i></a></li>
+  </ul>
+</section>
+
+<!-- Phase 2 · 01 Entry point -->
+<section class="p2s wrap" id="p2-entry" data-crumb="Phase 2 · Entry point">
+  <div class="p2s-head">
+    <span class="p2s-n">01</span>
+    <div>
+      <h3 class="h3" data-reveal>From a banner to its own card on Home</h3>
+      <p class="body rv">Phase 1 sat behind a Slikk Play banner, and fewer than 8% of people found it. Phase 2 gave it a card of its own on Home, marked NEW: a model trying on looks inside the “Create your LOOK” frame, one question and one button. Got an occasion? Start styling.</p>
+    </div>
+  </div>
+  <div class="duo">
+    <figure class="duo-ph"><div class="dev dev-s"><div class="screen"><video class="vid" src="media/entry-men.mp4" muted loop playsinline preload="auto" aria-label="Home with the new Create your look card, menswear"></video></div></div><figcaption>Menswear</figcaption></figure>
+    <figure class="duo-ph"><div class="dev dev-s"><div class="screen"><video class="vid" src="media/entry-women.mp4" muted loop playsinline preload="auto" aria-label="Home with the new Create your look card, womenswear"></video></div></div><figcaption>Womenswear</figcaption></figure>
+  </div>
+</section>
+
+<!-- Phase 2 · 02 Branding -->
+<section class="p2s p2-brand" id="p2-brand" data-crumb="Phase 2 · Branding">
+  <div class="p2s-head wrap">
+    <span class="p2s-n">02</span>
+    <div>
+      <h3 class="h3" data-reveal>From Slikk Play to Create your LOOK</h3>
+      <p class="body rv">Phase 1 was branded Slikk Play. Phase 2 gave the feature an identity of its own: a bold yellow LOOK inside camera-style corners, like framing a shot.</p>
+    </div>
+  </div>
+  <div class="brand-stage wrap">
+    <figure class="b-old"><div class="b-old-v"><video class="vid" data-same=".idea-phone .vid" muted loop playsinline preload="auto" aria-label="Phase 1: the Slikk Play intro"></video></div><figcaption>Phase 1 · Slikk Play</figcaption></figure>
+    <span class="b-to" aria-hidden="true"><svg width="54" height="20" viewBox="0 0 54 20"><path d="M1 10h48M41 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+    <figure class="b-new"><div class="b-new-v"><video class="vid" src="media/look-entry.mp4" muted loop playsinline preload="auto" aria-label="Phase 2: Create your look"></video><i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i></div><figcaption>Phase 2 · Create your LOOK</figcaption></figure>
+  </div>
+</section>
+
+<!-- Phase 2 · 03 FTUEs -->
+<section class="p2s wrap" id="p2-ftue" data-crumb="Phase 2 · FTUEs">
+  <div class="ftue">
+    <div class="ftue-txt">
+      <span class="p2s-n">03</span>
+      <h3 class="h3" data-reveal>Three steps before the first look</h3>
+      <p class="body rv">First-timers get a short guide, story-style, with a Skip. Each step teaches one move, then hands over to the real thing.</p>
+      <div class="gtog rv" role="group" aria-label="Show the guide for">
+        <button type="button" class="on" aria-pressed="true" data-g="men">Men</button>
+        <button type="button" aria-pressed="false" data-g="women">Women</button>
+        <i class="gtog-pill" aria-hidden="true"></i>
+      </div>
+      <ol class="fsteps">
+        <li><button type="button" class="fs" data-a="1" data-b="4"><i class="pbar"><b></b></i><span class="fs-n">01</span><span class="fs-t">Pick your vibe</span><span class="fs-p">Spin the dial to switch collections.</span></button></li>
+        <li><button type="button" class="fs" data-a="4" data-b="9"><i class="pbar"><b></b></i><span class="fs-n">02</span><span class="fs-t">Mix &amp; match</span><span class="fs-p">Swipe each row, tap any piece to view.</span></button></li>
+        <li><button type="button" class="fs" data-a="9" data-b="15.4"><i class="pbar"><b></b></i><span class="fs-n">03</span><span class="fs-t">Bag the whole look</span><span class="fs-p">Pick your sizes, add all in one tap.</span></button></li>
+      </ol>
+    </div>
+    <figure class="ftue-ph"><div class="dev"><div class="screen">
+      <video class="vid fv on" data-g="men" src="media/ftue-men.mp4" muted loop playsinline preload="auto" aria-label="First-time guide, menswear"></video>
+      <video class="vid fv" data-g="women" src="media/ftue-women.mp4" muted loop playsinline preload="auto" aria-label="First-time guide, womenswear"></video>
+    </div></div></figure>
+  </div>
+</section>
+
+<!-- Phase 2 · 04 Interaction (the live app) -->
+<section class="p2s wrap" id="p2-live" data-crumb="Phase 2 · Interaction">
+  <div class="live">
+    <figure class="live-ph"><div class="dev"><div class="screen"><video class="vid lv" src="media/live.mp4" muted loop playsinline preload="auto" aria-label="Screen recording of the live app: spinning the dial and adding the entire look"></video></div></div><span class="live-tag"><i></i>Live app</span></figure>
+    <div class="live-txt">
+      <span class="p2s-n">04</span>
+      <h3 class="h3" data-reveal>The button became a dial</h3>
+      <p class="body rv">The orange switcher from phase 1 moved to the top as a dial, dressed in each collection’s fabric. Spin it, and the pieces fly out as the next look flies in.</p>
+      <ol class="chapters">
+        <li><button type="button" class="ch" data-a="0" data-b="2"><i class="pbar"><b></b></i><span class="ch-t">Tap any piece for details</span></button></li>
+        <li><button type="button" class="ch" data-a="2" data-b="13"><i class="pbar"><b></b></i><span class="ch-t">Spin the dial to change the collection</span></button></li>
+        <li><button type="button" class="ch" data-a="13" data-b="18"><i class="pbar"><b></b></i><span class="ch-t">Add entire look: a size for each piece, then Add to bag</span></button></li>
+        <li><button type="button" class="ch" data-a="18" data-b="26.6"><i class="pbar"><b></b></i><span class="ch-t">Added, and the bag count goes up</span></button></li>
+      </ol>
+      <p class="why rv">In phase 1, every piece needed its own product page. Now the whole look goes in from one sheet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Phase 2 · 05 Product cutouts -->
+<section class="p2s p2-cut" id="p2-cut" data-crumb="Phase 2 · Cutouts">
+  <div class="p2s-head wrap">
+    <span class="p2s-n">05</span>
+    <div>
+      <h3 class="h3" data-reveal>Clean cutouts, for every product</h3>
+      <p class="body rv">The dial, the swipes and the flying pieces all depend on clean product cutouts, from every brand. So we built backend systems to make them.</p>
+    </div>
+  </div>
+  <div class="cut-rows" aria-hidden="true"><div class="cut-row"></div><div class="cut-row r2"></div></div>
+</section>
+
+<!-- The result -->
+<section class="result" id="result" data-crumb="Result">
+  <div class="res-in wrap">
+    <p class="k">Phase 2, three days in</p>
+    <div class="big" aria-label="More than 10%">
+      <span class="big-n">10</span><span class="big-u">%<i>+</i></span>
+      <div class="burst" aria-hidden="true"></div>
+    </div>
+    <p class="big-cap">Conversion from Shop the look, within 3 days of the phase 2 launch.</p>
+  </div>
+</section>
+
+<section class="end wrap" data-crumb="Shop the look">
+  <p class="statement" data-bright>It started as “let’s make something different”. It became a main feature of the app.</p>
+  <footer class="sign"><span>Darshan H S</span><a class="sign-home" href="index.html">← All work</a><span>Product designer</span></footer>
+</section>
+
+</main>
+<!--@VENDOR@-->
+<script>/*@JS@*/</script>
+</body>
+</html>

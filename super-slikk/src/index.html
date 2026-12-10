@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Super Slikk · Darshan H S</title>
+<meta name="description" content="Case study: redesigning Slikk’s post-order experience — order details, returns, exchanges, refunds — and adding in-app NPS.">
+<meta name="theme-color" content="#080808">
+<!--@FONTS@-->
+<style>/*@CSS@*/</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"></div>
+<header class="bar">
+  <a class="bar-name" href="index.html" aria-label="Darshan H S, back to all work"><span class="bar-back" aria-hidden="true">←</span>Darshan H S</a>
+  <span class="bar-crumb" id="crumb">Super Slikk</span>
+</header>
+
+<main id="top">
+
+<!-- Cover -->
+<section class="cover" data-crumb="Super Slikk" aria-label="Super Slikk">
+  <div class="cover-wall" aria-hidden="true"><div class="wall-in"><div class="wall-plane"></div></div></div>
+  <div class="cover-light" aria-hidden="true"></div>
+  <h1 class="cover-title">Super Slikk</h1>
+  <div class="cover-intro"><p data-bright>Super Slikk is what we called the Slikk app redesign internally. I designed what happens <em>after you place an order</em>, and the merchandising system that shapes what you see before it.</p></div>
+</section>
+
+<section class="meta wrap" data-crumb="Super Slikk">
+  <div class="meta-item rv"><span class="k">Role</span><p>Product designer</p></div>
+  <div class="meta-item rv"><span class="k">What I owned</span><p>Post-order experience: order details, returns, exchanges, refunds and in-app NPS. Shopping experience: app merchandising and the system behind it.</p></div>
+  <div class="meta-item rv"><span class="k">Also</span><p>A small part in our design language system.</p></div>
+</section>
+
+<section class="index wrap" data-crumb="Super Slikk" aria-label="Chapters">
+  <a class="ix-row rv" href="#ch1"><span class="n">01</span><span class="t">Post-order experience</span><span class="d">Order details, returns, exchanges, refunds</span></a>
+  <a class="ix-row rv" href="#ch2"><span class="n">02</span><span class="t">In-app NPS</span><span class="d">Feedback, inside the app</span></a>
+  <div class="ix-row soon rv"><span class="n">03</span><span class="t">Shopping experience <span class="soon-tag">Coming soon</span></span><span class="d">App merch and the system behind it</span></div>
+  <div class="ix-row soon rv"><span class="n">04</span><span class="t">Design language system <span class="soon-tag">Coming soon</span></span><span class="d">My part in the DLS</span></div>
+  <div class="ix-preview" aria-hidden="true">
+    <img class="soft" src="img/ch1.webp" alt=""><img class="soft" src="img/ch2.webp" alt=""><img class="soft" src="img/ch3.webp" alt=""><img class="soft" src="img/ch4.webp" alt="">
+  </div>
+</section>
+
+<!-- Chapter 01 -->
+<section class="chap" id="ch1" data-crumb="01 · Post-order experience">
+  <div class="chap-in wrap">
+    <div class="chap-txt">
+      <div class="chap-num" aria-hidden="true"><span class="o">01</span><span class="chap-fill">01</span></div>
+      <h2 class="chap-title">Post-order experience</h2>
+      <p class="chap-sub">Order details, returns, exchanges and refunds.</p>
+    </div>
+    <div class="chap-render" aria-hidden="true"><img class="soft" src="img/ch1.webp" alt="" decoding="async"></div>
+  </div>
+</section>
+
+<section class="problem wrap" data-crumb="01 · Post-order experience">
+  <p class="statement" data-bright>The old flow let you return things. It just couldn’t tell you what happened next.</p>
+  <p class="lead rv">Returns, exchanges and refunds weren’t intuitive or easy to use, and once a request was raised it was hard to track. The reason sat below the UI: our backend wasn’t built to follow a return or an exchange well.</p>
+  <div class="p-cards">
+    <article class="p-card"><div class="p-in"><span class="n">01</span><div><h3>Not intuitive</h3><p>Starting a return or an exchange wasn’t obvious, and the flow itself wasn’t easy to use.</p></div></div></article>
+    <article class="p-card"><div class="p-in"><span class="n">02</span><div><h3>Hard to track</h3><p>After raising a request, following it through pickup, exchange or refund was difficult.</p></div></div></article>
+    <article class="p-card"><div class="p-in"><span class="n">03</span><div><h3>Weak at the core</h3><p>The backend wasn’t built for this, so better screens alone wouldn’t have fixed it.</p></div></div></article>
+  </div>
+</section>
+
+<section class="turn wrap" data-crumb="01 · Post-order experience">
+  <h2 class="turn-a tex">So we changed it from the core.</h2>
+  <p class="turn-b" data-reveal>We knew the problems, so we started experimenting, structure first.</p>
+</section>
+
+<!-- Information architecture -->
+<section class="ia" id="ia" data-crumb="01 · Information architecture">
+  <div class="ia-head wrap">
+    <h2 class="h3x" data-reveal>Mapping every path after the order</h2>
+    <p class="ia-lead">Before any screens, I rebuilt the information architecture.</p>
+  </div>
+  <div class="ia-view" id="iaView" aria-label="Information architecture of the post-order flow">
+    <div class="ia-stage" id="iaStage"><svg class="ia-svg" id="iaSvg" aria-hidden="true"></svg></div>
+  </div>
+  <div class="ia-foot wrap">
+    <p class="ia-cap" id="iaCap" aria-live="polite"></p>
+    <div class="ia-legend" aria-hidden="true"><span><i class="m"></i>Return and exchange journey</span><span><i></i>Everything else on an order</span></div>
+  </div>
+</section>
+
+<section class="edges wrap" data-crumb="01 · Information architecture">
+  <h3 class="rv">Also on the map</h3>
+  <div class="edge-grid">
+    <div class="edge-item rv"><b>New order ID</b>An exchange moves to normal tracking with a new order ID.</div>
+    <div class="edge-item rv"><b>QC failed</b>An exchange can fail the quality check.</div>
+    <div class="edge-item rv"><b>Return details</b>A return opens order details, with a bottom sheet for details and refund.</div>
+    <div class="edge-item rv"><b>Three kinds of refund</b>Try &amp; Buy refunds, return refunds and cancelled-order refunds.</div>
+  </div>
+</section>
+
+<!-- First concept -->
+<section class="concept wrap" data-crumb="01 · First concept">
+  <h2 class="h2" data-reveal>The first concept</h2>
+  <p class="lead rv">With the structure mapped, I designed the first pass across orders history, refunds, saved addresses and the order summary. Two notes from that board ended up shaping the order card.</p>
+</section>
+
+<section class="phones" data-crumb="01 · First concept" aria-label="First concept screens">
+  <div class="phones-glow" aria-hidden="true"></div>
+  <div class="phones-row">
+    <figure class="phone" data-speed="1"><img src="img/phone-orders-history.webp" alt="Orders history screen: delivered orders with Rate order, Need help, Buy again and Shop similar actions" decoding="async"><figcaption>Orders history</figcaption></figure>
+    <figure class="phone" data-speed="1.45"><img src="img/phone-your-refunds.webp" alt="Your refunds screen: refund cards marked processed, completed and failed" decoding="async"><figcaption>Your refunds</figcaption></figure>
+    <figure class="phone" data-speed="1.15"><img src="img/phone-saved-address.webp" alt="Saved address screen with home, office and friend addresses" decoding="async"><figcaption>Saved address</figcaption></figure>
+    <figure class="phone" data-speed="1.6"><img src="img/phone-order-summary.webp" alt="Order summary screen with an experience prompt and two deliveries" decoding="async"><figcaption>Order summary</figcaption></figure>
+  </div>
+</section>
+
+<section class="notes wrap" data-crumb="01 · First concept">
+  <div class="note n1"><div class="note-in">On an order history card, the status and a recap of what I bought are usually what people are looking for.</div></div>
+  <div class="note n2"><div class="note-in">An order that’s 2 days old shouldn’t have the same static design as one that’s 200 days old.
+    <ul><li>0–7/10 days: help &amp; support</li><li>11+ days: similar products, buy again</li><li>Buy again: only for beauty and recurring purchases</li></ul></div></div>
+</section>
+
+<section class="ages wrap" id="ages" data-crumb="01 · First concept">
+  <div class="ages-txt">
+    <h2 class="h2" data-reveal>One card, two ages</h2>
+    <p class="body rv">The second note became a rule. A recent order keeps help and support up front. After 10 days the same card shifts to similar products, and buy again only shows for beauty and other recurring purchases.</p>
+  </div>
+  <div class="ages-demo rv">
+    <div class="seg" role="tablist" aria-label="Order age">
+      <i class="seg-ind" aria-hidden="true"></i>
+      <button role="tab" aria-selected="true" data-s="0">2 days old</button>
+      <button role="tab" aria-selected="false" data-s="1">200 days old</button>
+      <button role="tab" aria-selected="false" data-s="2">200 days, beauty</button>
+    </div>
+    <div class="oc-stage">
+      <div class="oc-wrap">
+        <div class="oc on" data-s="0">
+          <div class="oc-h"><b>Delivered</b><span class="oc-rate">Rate order</span></div>
+          <p class="oc-m"><span class="num">₹4,789</span> • 2 days ago</p>
+          <div class="oc-thumbs"><img src="img/thumb-1.webp" alt=""><img src="img/thumb-2.webp" alt=""><img src="img/thumb-3.webp" alt=""><img src="img/thumb-4.webp" alt=""><span>+4</span></div>
+          <div class="oc-f"><span>Need help?</span><span>View details</span></div>
+        </div>
+        <div class="oc" data-s="1">
+          <div class="oc-h"><b>Delivered</b><span class="oc-rate">Rate order</span></div>
+          <p class="oc-m"><span class="num">₹4,789</span> • 200 days ago</p>
+          <div class="oc-thumbs"><img src="img/thumb-1.webp" alt=""><img src="img/thumb-2.webp" alt=""><img src="img/thumb-3.webp" alt=""><img src="img/thumb-4.webp" alt=""><span>+4</span></div>
+          <div class="oc-f"><span>Shop similar</span><span>View details</span></div>
+        </div>
+        <div class="oc" data-s="2">
+          <div class="oc-h"><b>Delivered</b><span class="oc-stars" role="img" aria-label="Rated 4 out of 5"><svg viewBox="0 0 120 22"><g id="st"><path d="M11 1.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L11 16.1l-5.9 3.2 1.3-6.5L1.5 8.3l6.6-.8z"/></g><use href="#st" x="24"/><use href="#st" x="48"/><use href="#st" x="72"/><use href="#st" x="96" class="off"/></svg></span></div>
+          <p class="oc-m"><span class="num">₹1,299</span> • 200 days ago</p>
+          <div class="oc-prod"><img src="img/thumb-spf.webp" alt=""><div><span class="oc-brand">Puma</span><span class="oc-name">UV Defender SPF 50+, PA+++ Matte &amp; Fresh | 50 ml</span></div></div>
+          <div class="oc-f"><span>Buy again</span><span>View details</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="oc-cap" id="ocCap">First 7–10 days: help and support stay up front.</p>
+  </div>
+</section>
+
+<!-- Explorations -->
+<section class="explore-head wrap" data-crumb="01 · Card explorations">
+  <h2 class="h2" data-reveal>Figuring out the unfigured</h2>
+  <p class="lead rv">When we started, it was completely explorative. I explored order and product cards for different use cases and different layouts: delivered, rated, cancelled, refunded, Try &amp; Buy and more.</p>
+</section>
+
+<section class="rail" id="rail" data-crumb="01 · Card explorations" aria-label="Card explorations">
+  <div class="rail-world" id="railWorld">
+    <figure class="rc" data-g="0"><img src="img/order-1.webp" alt="Delivered order card with Rate order, Shop similar and Buy again"></figure>
+    <figure class="rc" data-g="0"><img src="img/order-3.webp" alt="Delivered order card with four item thumbnails"></figure>
+    <figure class="rc" data-g="0"><img src="img/order-4.webp" alt="Cancelled order card with Re-order and View details"></figure>
+    <figure class="rc" data-g="1"><img src="img/delivered-1.webp" alt="Delivered card with a check badge, price and overflow menu"></figure>
+    <figure class="rc" data-g="1"><img src="img/delivered-3.webp" alt="Delivered card with Rate order and Buy again"></figure>
+    <figure class="rc" data-g="1"><img src="img/delivered-4.webp" alt="Delivered card with Rate order and Share styles"></figure>
+    <figure class="rc" data-g="2"><img src="img/refund-1.webp" alt="Refund card with order ID and completed status"></figure>
+    <figure class="rc" data-g="2"><img src="img/refund-2.webp" alt="Refund card with amount first and completed status"></figure>
+    <figure class="rc p" data-g="3"><img src="img/product-1.webp" alt="Product card template with tags, price and Move to bag"></figure>
+    <figure class="rc p" data-g="3"><img src="img/product-3.webp" alt="Product card with price and discount"></figure>
+    <figure class="rc p" data-g="3"><img src="img/product-4.webp" alt="Product card with Try and Buy tag and Move to cart"></figure>
+    <figure class="rc p" data-g="3"><img src="img/product-5.webp" alt="Product card with price first and Move to cart"></figure>
+  </div>
+  <div class="rail-foot wrap"><p class="rail-cap"><span id="railGroup">Order card states</span><span id="railCount">01 / 12</span></p></div>
+</section>
+
+
+<!-- Narrowing down: the IA, again -->
+<section class="narrow wrap" data-crumb="01 · The IA, again">
+  <h2 class="h2" data-reveal>Narrowing it down</h2>
+  <p class="lead rv">After experimenting for a while, we narrowed our thinking, took in the constraints from the ops side, and worked on the IA again. This is the one we built on.</p>
+  <div class="lanes">
+    <div class="lane page">
+      <div class="lane-body">
+        <div class="lane-view"><div class="lane-size"><div class="lane-stage"><svg aria-hidden="true"></svg></div></div></div>
+        <div class="lane-aside">
+          <p class="lane-t">The order page</p>
+          <p class="lane-big rv">One page, two states.</p>
+          <p class="body rv">Before a return, the order page carries rating, status, items, the bill, the address and help. Once a return or exchange is raised, it turns into a status timeline: state <b class="hi">(1)</b>.</p>
+        </div>
+      </div>
+      <p class="lane-link rv"><i></i>Return / Exchange (0) opens the flow below. Items not fulfilled (POD) go straight to the status timeline.</p>
+    </div>
+    <div class="lane raise">
+      <p class="lane-t">(0) Raising a return or exchange</p>
+      <div class="lane-view"><div class="lane-size"><div class="lane-stage"><svg aria-hidden="true"></svg></div></div></div>
+      <p class="lane-link rv"><i></i>Confirm moves the order into state (1).</p>
+    </div>
+    <div class="lane track">
+      <p class="lane-t">(1) Return, exchange and refund status</p>
+      <div class="lane-view"><div class="lane-size"><div class="lane-stage"><svg aria-hidden="true"></svg></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- The real work -->
+<section class="work wrap" data-crumb="01 · Order details">
+  <h2 class="h2" data-reveal>Where the real work started</h2>
+  <p class="lead rv">With the IA settled, we started with the order details page, and it needed care. Most people who open their orders on Slikk come for one of three things.</p>
+  <div class="intents">
+    <div class="intent rv"><span>01</span><p>Track the order</p></div>
+    <div class="intent rv"><span>02</span><p>Return or exchange what they got</p></div>
+    <div class="intent rv"><span>03</span><p>Check the refund they’re waiting for</p></div>
+  </div>
+  <p class="turn-b" data-reveal>None of them want to dig through an order to find out where things stand.</p>
+</section>
+
+<section class="story" id="story" data-crumb="01 · Order list" aria-label="From the order list to a confirmed return">
+  <div class="story-in wrap">
+    <div class="story-phone" aria-hidden="true">
+      <div class="dev"><div class="screen" id="screen">
+        <div class="scr" data-k="s-orders"><img src="img/s-orders.webp" alt=""></div>
+        <div class="scr" data-k="s-delivered"><img src="img/s-delivered.webp" alt=""></div>
+        <div class="scr" data-k="s-od-sheet"><img src="img/s-od-sheet.webp" alt=""></div>
+        <div class="scr" data-k="s-bill"><img src="img/s-bill.webp" alt=""></div>
+        <div class="scr" data-k="s-vp"><img src="img/s-vp.webp" alt=""></div>
+        <div class="scr" data-k="s-pick0"><img src="img/s-pick0.webp" alt=""></div>
+        <div class="scr" data-k="s-pick-return"><img src="img/s-pick-return.webp" alt=""></div>
+        <div class="scr" data-k="s-why"><img src="img/s-why.webp" alt=""></div>
+        <div class="scr" data-k="s-fit"><img src="img/s-fit.webp" alt=""></div>
+        <div class="scr" data-k="s-size"><img src="img/s-size.webp" alt=""></div>
+        <div class="scr" data-k="s-marked"><img src="img/s-marked.webp" alt=""></div>
+        <div class="scr" data-k="s-once"><img src="img/s-once.webp" alt=""></div>
+        <div class="scr" data-k="s-upi"><img src="img/s-upi.webp" alt=""></div>
+        <div class="scr" data-k="s-bank"><img src="img/s-bank.webp" alt=""></div>
+        <div class="scr" data-k="s-done"><img src="img/s-done.webp" alt=""></div>
+        <div class="scr" data-k="s-initiated"><img src="img/s-initiated.webp" alt=""></div>
+        <div class="scr" data-k="s-track-a"><img src="img/s-track-a.webp" alt=""></div>
+        <div class="scr" data-k="s-track-b"><img src="img/s-track-b.webp" alt=""></div>
+        <div class="scr" data-k="s-track-c"><img src="img/s-track-c.webp" alt=""></div>
+        <div class="hl" id="hl"></div>
+      </div></div>
+    </div>
+    <div class="story-steps">
+      <p class="st-group">Order list</p>
+      <article class="step" data-img="s-orders" data-hl="56,528,608,58" data-crumb="01 · Order list">
+        <h3>One card for three reasons</h3>
+        <p>Opening an order just to see where it stood was wasted time. So the order card answers first: status, time, what you bought, and one line for whatever matters most right now.</p>
+        <p class="why">An order on its way carries its delivery promise right on the card.</p>
+      </article>
+      <article class="step" data-img="s-orders" data-hl="56,932,608,58" data-crumb="01 · Order list">
+        <h3>What happened after delivery</h3>
+        <p>A delivered order doesn’t stop at “delivered”. If items were exchanged or returned, the card says so in one line.</p>
+      </article>
+      <article class="step" data-img="s-orders" data-hl="56,1336,608,58" data-crumb="01 · Order list">
+        <h3>And why an order failed</h3>
+        <p>Cancelled orders strike the amount and give the reason, so the answer isn’t a support ticket away.</p>
+      </article>
+
+      <p class="st-group">Order details</p>
+      <article class="step" data-img="s-delivered" data-mode="push" data-hl="180,575,360,105" data-crumb="01 · Order details">
+        <h3>Delivery time, with a rule behind it</h3>
+        <p>How the delivery time shows follows a logic. Orders delivered within 60 minutes and orders that took longer are shown differently, so the brand promise holds even on the days Bangalore traffic slows us down.</p>
+      </article>
+      <article class="step" data-img="s-delivered" data-hl="244,1150,300,46" data-crumb="01 · Order details">
+        <h3>Eligibility, up front</h3>
+        <p>Every item says whether it can be returned or exchanged, and for how long: “7 days to return or exchange”, or “No return or exchange”. Nobody finds out halfway through a return.</p>
+        <p class="why">We grouped the page by what people use most. Items, and what can be done with them, come first.</p>
+      </article>
+      <article class="step" data-img="s-delivered" data-scroll="1" data-hl="44,1572,632,262" data-crumb="01 · Order details">
+        <h3>The rest, one tap away</h3>
+        <p>What people need less often, the order details and the bill, moved into quick actions at the bottom.</p>
+      </article>
+      <article class="step" data-img="s-od-sheet" data-mode="sheet" data-hl="64,995,592,140" data-crumb="01 · Order details">
+        <h3>Order details in a sheet</h3>
+        <p>Order ID, when it was placed, how it was paid, who it was handed to and where it went. One sheet, dismissed with “Got it”.</p>
+      </article>
+      <article class="step" data-img="s-bill" data-mode="sheet" data-hl="76,1218,568,92" data-crumb="01 · Order details">
+        <h3>The bill, without the hunt</h3>
+        <p>What was paid, the coupon, the free delivery and what you saved, with the invoice a tap away.</p>
+      </article>
+
+      <p class="st-group">Return &amp; exchange</p>
+      <article class="step" data-img="s-vp" data-mode="sheet" data-hl="40,895,640,125" data-crumb="01 · Return &amp; exchange">
+        <h3>It starts with the promise</h3>
+        <p>Before asking for anything, a sheet sets the expectation: return or exchange in just 60 minutes, with a checklist of what the pickup partner looks at.</p>
+        <p class="why">Shown the first time someone starts a return, as mapped in the IA.</p>
+      </article>
+      <article class="step" data-img="s-pick0" data-mode="push" data-hl="40,1045,640,330" data-crumb="01 · Return &amp; exchange">
+        <h3>Pickup and items, together</h3>
+        <p>The pickup address sits on top. Items that can go back are selectable, and the ones that can’t are separated and greyed out, with the reason.</p>
+      </article>
+      <article class="step" data-img="s-pick-return" data-hl="64,728,316,80" data-crumb="01 · Return &amp; exchange">
+        <h3>Return or exchange, per item</h3>
+        <p>Selecting an item opens the choice inside its own card.</p>
+        <p class="why">One order can end in mixed outcomes: some items returned, some exchanged.</p>
+      </article>
+      <article class="step" data-img="s-why" data-mode="sheet" data-hl="40,638,640,64" data-crumb="01 · Return &amp; exchange">
+        <h3>Honest about the rules</h3>
+        <p>The reason sheet says it plainly: an item can be requested for return only once, and the pickup partner checks it against the guidelines.</p>
+      </article>
+      <article class="step" data-img="s-fit" data-hl="44,884,632,360" data-crumb="01 · Return &amp; exchange">
+        <h3>When it’s fit, suggest a size</h3>
+        <p>Pick “Size, colour or fit issue” and the sheet suggests an exchange instead, replaced in 60 minutes. Sizes that are out of stock are struck through.</p>
+        <p class="why">A fit problem doesn’t have to end in a return.</p>
+      </article>
+      <article class="step" data-img="s-size" data-mode="sheet" data-crumb="01 · Return &amp; exchange">
+        <h3>The size chart, on top</h3>
+        <p>The size chart opens over the sheet, so picking a new size isn’t a guess.</p>
+      </article>
+      <article class="step" data-img="s-marked" data-hl="64,730,592,46" data-crumb="01 · Return &amp; exchange">
+        <h3>Clear before confirming</h3>
+        <p>Back on the list, each item says what will happen to it, “Returning due to fit issues”, with an Undo. Confirm sits under the return and exchange policy.</p>
+      </article>
+      <article class="step" data-img="s-once" data-mode="sheet" data-hl="40,1158,640,128" data-crumb="01 · Return &amp; exchange">
+        <h3>Once per order, said plainly</h3>
+        <p>One constraint came from ops: returns and exchanges are allowed once per order. Instead of burying it in a policy, a last sheet asks people to be sure.</p>
+        <p class="why">An ops constraint became a clear checkpoint, not a surprise later.</p>
+      </article>
+
+      <p class="st-group">Refund</p>
+      <article class="step" data-img="s-upi" data-mode="push" data-hl="44,362,344,76" data-crumb="01 · Refund">
+        <h3>Where should the money go?</h3>
+        <p>Cash-on-delivery orders need somewhere to send the refund, so people choose a UPI ID or a bank account.</p>
+      </article>
+      <article class="step" data-img="s-bank" data-hl="40,505,640,475" data-crumb="01 · Refund">
+        <h3>Only what’s needed</h3>
+        <p>Account number, a confirmation, IFSC and the account holder’s name. Nothing more.</p>
+      </article>
+      <article class="step" data-img="s-done" data-mode="push" data-crumb="01 · Refund">
+        <h3>Confirmed</h3>
+        <p>“We’ll pick up the selected items soon.” From the order card to a confirmed pickup, in one flow.</p>
+      </article>
+      <p class="st-group">Tracking</p>
+      <article class="step" data-img="s-initiated" data-mode="push" data-hl="44,712,632,144" data-crumb="01 · Tracking">
+        <h3>The same page, now in state (1)</h3>
+        <p>Once a return or exchange is confirmed, the order page leads with it. A status card opens the tracking, and the item itself reads “Returning this item”.</p>
+      </article>
+      <article class="step" data-img="s-track-a" data-mode="push" data-hl="0,0,720,744" data-crumb="01 · Tracking">
+        <h3>A scene for every stage</h3>
+        <p>Tracking opens on a short scene for where the pickup stands: order placed, rider assigned, on the way. The stage is clear before you read a word.</p>
+      </article>
+      <article class="step" data-img="s-track-b" data-hl="586,944,92,92" data-crumb="01 · Tracking">
+        <h3>The 60 minutes, counting down</h3>
+        <p>The promise from the very first sheet stays in view as a timer, right next to where the pickup is happening.</p>
+      </article>
+      <article class="step" data-img="s-track-c" data-hl="44,810,420,92" data-crumb="01 · Tracking">
+        <h3>One tab per pickup</h3>
+        <p>When items leave in more than one pickup, each gets its own tab: Pick-up (A), Pick-up (B).</p>
+      </article>
+      <article class="step" data-img="s-track-c" data-scroll="0.6" data-hl="44,1816,632,110" data-crumb="01 · Tracking">
+        <h3>Cancel, while it still makes sense</h3>
+        <p>Cancel stays on screen until the rider reaches the pickup location, exactly as the IA set it.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Zooming out: the whole canvas -->
+<section class="zoom" id="zoom" data-crumb="01 · Zooming out" aria-label="Bird’s-eye view: from exploration to the shipped design">
+  <div class="zoom-head wrap">
+    <h2 class="zoom-t"><span class="zt a">From every exploration…</span><span class="zt b">…to what shipped.</span></h2>
+    <p class="zoom-cap"><span class="zc a">The whole canvas, zoomed out: onboarding, profile, references, order history and details, the IA, and round after round of return and exchange flows.</span><span class="zc b">Return, exchange and refund, laid out end to end the way it shipped.</span></p>
+  </div>
+  <div class="zoom-view">
+    <div class="zoom-win" id="zoomWin">
+      <div class="zoom-a" id="zoomA"><img src="img/canvas-all.webp" alt="Bird’s-eye view of the whole Super Slikk Figma canvas, from onboarding and profile explorations to order history, order details, the IA and several rounds of return and exchange flows"></div>
+      <div class="zoom-cursor" id="zoomCursor" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 1.5l15 7.6-6.4 1.9-2.6 6.3z"/></svg><span>Darshan</span></div>
+      <div class="zoom-b" id="zoomB"><img src="img/canvas-final.webp" alt="The final Return, Exchange and Refund board, with every shipped flow laid out in sections"></div>
+    </div>
+  </div>
+</section>
+
+<section class="results wrap" data-crumb="01 · Results">
+  <h2 class="h2" data-reveal>What changed</h2>
+  <div class="stats">
+    <div class="stat rv"><p class="big"><span class="tilde">~</span><span class="cnt" data-to="30">30</span><span class="pc">%</span></p><p class="body">fewer support tickets asking “where is my refund?”</p></div>
+    <div class="stat rv"><p class="big"><span class="cnt" data-to="35">35</span>–<span class="cnt" data-to="40">40</span><span class="pc">%</span></p><p class="body">fewer support tickets about returns and exchanges</p></div>
+  </div>
+  <p class="k rv">Approximate figures.</p>
+</section>
+
+<!-- Chapter 02 -->
+<section class="chap" id="ch2" data-crumb="02 · In-app NPS">
+  <div class="chap-in wrap">
+    <div class="chap-txt">
+      <div class="chap-num" aria-hidden="true"><span class="o">02</span><span class="chap-fill">02</span></div>
+      <h2 class="chap-title">In-app NPS</h2>
+      <p class="chap-sub">Feedback, inside the app.</p>
+    </div>
+    <div class="chap-render" aria-hidden="true"><img class="soft" src="img/ch2.webp" alt="" decoding="async"></div>
+  </div>
+</section>
+
+<section class="mailp wrap" data-crumb="02 · In-app NPS">
+  <p class="statement" data-bright>There was no way to tell us how an order went. So people wrote emails.</p>
+  <div class="mailp-row">
+    <div class="mailp-txt">
+      <p class="lead rv">Before this redesign, Slikk had no NPS. For small things that never needed the CX team, people wrote an email: to suggest a product for the platform, to flag a quality issue, about how the delivery partner behaved, or because an order came late.</p>
+      <p class="body rv">Handling every one of these small queries made the CX team’s work hectic. And people still had no real way to give us feedback.</p>
+    </div>
+    <div class="inbox" aria-label="What people used to email the CX team about: product suggestions, quality issues, the delivery partner and late orders">
+      <div class="inbox-bar" aria-hidden="true"><b>CX inbox</b><i></i></div>
+      <div class="inbox-list" aria-hidden="true">
+        <div class="mail"><i></i><b>Suggesting a product</b><span>Suggestion</span></div>
+        <div class="mail"><i></i><b>Order came late</b><span>Delivery</span></div>
+        <div class="mail"><i></i><b>Quality issue</b><span>Product</span></div>
+        <div class="mail"><i></i><b>Delivery partner behaviour</b><span>Delivery</span></div>
+        <div class="mail"><i></i><b>Suggesting a product</b><span>Suggestion</span></div>
+        <div class="mail"><i></i><b>Quality issue</b><span>Product</span></div>
+        <div class="mail"><i></i><b>Order came late</b><span>Delivery</span></div>
+        <div class="mail"><i></i><b>Delivery partner behaviour</b><span>Delivery</span></div>
+        <div class="mail"><i></i><b>Quality issue</b><span>Product</span></div>
+        <div class="mail"><i></i><b>Suggesting a product</b><span>Suggestion</span></div>
+      </div>
+      <p class="inbox-cap" aria-hidden="true">The kinds of emails CX handled, one by one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="turn wrap" data-crumb="02 · In-app NPS">
+  <h2 class="turn-a tex">So feedback moved into the app.</h2>
+  <p class="turn-b" data-reveal>Right where the order is.</p>
+</section>
+
+<section class="aims wrap" data-crumb="02 · In-app NPS">
+  <p class="k rv">What it’s for</p>
+  <div class="aims-grid">
+    <div class="aim rv"><span>CX team</span><p>Fewer small queries arriving as emails.</p></div>
+    <div class="aim rv"><span>Product and curation</span><p>Feedback to track, and to improve the product and the curation.</p></div>
+    <div class="aim rv"><span>User research</span><p>A source of feedback to learn from.</p></div>
+  </div>
+  <div class="note n-name"><div class="note-in">A note on the name: we called it NPS. On screen, it’s a five-star rating on a delivered order, with quick reasons and an optional comment.</div></div>
+</section>
+
+<section class="story" id="npsStory" data-crumb="02 · The ask" aria-label="Rating a delivered order">
+  <div class="story-in wrap">
+    <div class="story-phone" aria-hidden="true">
+      <div class="dev"><div class="screen">
+        <div class="scr" data-k="n-delivered"><img src="img/n-delivered.webp" alt=""></div>
+        <div class="scr" data-k="n-empty"><img src="img/n-empty.webp" alt=""></div>
+        <div class="scr" data-k="n-low"><img src="img/n-low.webp" alt=""></div>
+        <div class="scr" data-k="n-high"><img src="img/n-high.webp" alt=""></div>
+        <div class="scr" data-k="n-more"><img src="img/n-more.webp" alt=""></div>
+        <div class="scr" data-k="n-keys"><img src="img/n-keys.webp" alt=""></div>
+        <div class="hl"></div>
+      </div></div>
+    </div>
+    <div class="story-steps">
+      <p class="st-group">The ask</p>
+      <article class="step" data-img="n-delivered" data-hl="44,714,632,140" data-crumb="02 · The ask">
+        <h3>Asked on the order itself</h3>
+        <p>Rate this order sits right under the status on the delivered order page, the page people already open once an order arrives.</p>
+        <p class="why">It starts with a fact, “We delivered this order in 38 mins”, before it asks for anything.</p>
+      </article>
+      <article class="step" data-img="n-empty" data-mode="sheet" data-hl="40,1218,548,98" data-crumb="02 · The ask">
+        <h3>One question first</h3>
+        <p>A sheet asks “How was your experience?”, with five stars and Submit. The order stays behind it, blurred.</p>
+      </article>
+
+      <p class="st-group">The reasons</p>
+      <article class="step" data-img="n-low" data-hl="36,1084,632,264" data-crumb="02 · The reasons">
+        <h3>1 to 3 stars: what went wrong?</h3>
+        <p>A low rating brings up the usual reasons as chips: Delivery agent, Damaged packaging, Time taken and Product quality.</p>
+        <p class="why">These are the small things people used to email the CX team about.</p>
+      </article>
+      <article class="step" data-img="n-high" data-hl="36,996,632,352" data-crumb="02 · The reasons">
+        <h3>4 or 5 stars: what worked?</h3>
+        <p>At four or five stars, the chips change to what people liked: Super fast delivery, Price, Curated collections and Product quality.</p>
+        <p class="why">Praise is feedback too. It shows curation what’s working.</p>
+      </article>
+      <article class="step" data-img="n-more" data-hl="36,1124,648,224" data-crumb="02 · The reasons">
+        <h3>Room for the rest</h3>
+        <p>Tell us more opens a comment box in the same sheet, for whatever a chip can’t say, like a product they’d like us to stock.</p>
+      </article>
+      <article class="step" data-img="n-keys" data-hl="36,764,648,224" data-crumb="02 · The reasons">
+        <h3>Written in place</h3>
+        <p>The sheet rises with the keyboard, so the stars and the chips stay in view while people write.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Try it: the rating sheet, working -->
+<section class="rate wrap" id="rate" data-crumb="02 · Try it" aria-label="Try the rating sheet">
+  <div class="rate-txt">
+    <h2 class="h2" data-reveal>Rate it yourself</h2>
+    <p class="body rv">The sheet from the final design, built so you can try it. Open it from Rate this order, then pick a rating. Watch the reasons change between three and four stars.</p>
+  </div>
+  <div class="rate-demo">
+    <div class="dev"><div class="screen rd hint" id="rd">
+      <div class="rd-ui">
+        <img class="rd-page" alt="Delivered order page with a Rate this order card">
+        <img class="rd-blur" src="img/n-page-blur.webp" alt="">
+        <button class="rd-card" type="button" aria-label="Rate this order"></button>
+        <div class="rd-sent" aria-hidden="true"><b>Sent</b><span>Tap to rate again</span></div>
+        <button class="rd-scrim" type="button" aria-label="Close the sheet" tabindex="-1"></button>
+        <div class="rd-sheet" role="dialog" aria-label="How was your experience?" inert>
+          <i class="rd-handle" aria-hidden="true"></i>
+          <h4>How was your experience?</h4>
+          <p>Please share your rating for this order</p>
+          <div class="rd-stars" role="radiogroup" aria-label="Rating">
+            <button type="button" role="radio" aria-checked="false" aria-label="1 star"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rdStar"/></svg></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="2 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rdStar"/></svg></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="3 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rdStar"/></svg></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="4 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rdStar"/></svg></button>
+            <button type="button" role="radio" aria-checked="false" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#rdStar"/></svg></button>
+          </div>
+          <div class="rd-chips" role="group" aria-label="Reasons"></div>
+          <div class="rd-more"><textarea rows="3" placeholder="Write your comments here" aria-label="Your comments" maxlength="400"></textarea></div>
+          <div class="rd-foot"><button class="rd-submit" type="button">Submit</button><i class="rd-home" aria-hidden="true"></i></div>
+        </div>
+      </div>
+    </div></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rdStar" viewBox="0 0 24 24"><path d="M12 2.6c.35 0 .67.2.83.52l2.42 4.9 5.41.79c.36.05.66.3.77.64.11.35.02.73-.24.98l-3.92 3.82.93 5.39c.06.36-.09.72-.38.93-.3.21-.68.24-1 .07L12 18.1l-4.84 2.54c-.32.17-.7.14-1-.07-.29-.21-.44-.57-.38-.93l.93-5.39-3.92-3.82c-.26-.25-.35-.63-.24-.98.11-.34.41-.59.77-.64l5.41-.79 2.42-4.9c.16-.32.48-.52.83-.52z"/></symbol></svg>
+  </div>
+  <div class="rate-out rv">
+    <div class="ro-h"><span class="k">What the team receives</span><span class="ro-state" id="roState">Draft</span></div>
+    <dl>
+      <div><dt>Order</dt><dd>#498768 · delivered in 38 mins</dd></div>
+      <div><dt>Rating</dt><dd id="roStars"><span class="ro-empty">Not rated yet</span></dd></div>
+      <div><dt>Reasons</dt><dd id="roTags"><span class="ro-empty">None yet</span></dd></div>
+      <div><dt>Comment</dt><dd id="roNote"><span class="ro-empty">None yet</span></dd></div>
+    </dl>
+    <p class="ro-foot">One record per order, instead of one more email to CX.</p>
+  </div>
+</section>
+
+<section class="close2 wrap" data-crumb="02 · In-app NPS">
+  <p class="statement" data-bright>Now the small things have somewhere to go, and it isn’t the CX inbox.</p>
+</section>
+
+<section class="next wrap" data-crumb="Up next">
+  <div class="next-row">
+    <div><span class="k">Next chapter <span class="soon-tag">Coming soon</span></span><p class="next-t">Shopping experience</p></div>
+    <img class="next-img soft" src="img/ch3.webp" alt="" decoding="async">
+  </div>
+  <footer class="sign"><span>Darshan H S</span><a class="sign-home" href="index.html">← All work</a><span>Product designer</span></footer>
+</section>
+
+</main>
+<!--@VENDOR@-->
+<script>/*@JS@*/</script>
+</body>
+</html>
