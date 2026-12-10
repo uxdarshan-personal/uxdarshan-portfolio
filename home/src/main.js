@@ -896,13 +896,14 @@
   function openCase(i) {
     const url = PROJECTS[i] && PROJECTS[i].url;
     Sound.click();
-    if (url && PROJECTS[i].ext) { window.open(url, '_blank', 'noopener'); return; }
+    if (url && PROJECTS[i].ext) { const a = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener' }); document.body.appendChild(a); a.click(); a.remove(); return; }
     if (url) { document.documentElement.classList.add('is-leaving'); setTimeout(() => { location.href = url; }, 160); }
     else toast(`Case study ${i + 1} is on its way.`);
   }
   info.addEventListener('click', (e) => {
     const a = e.target.closest('[data-case]'); if (!a) return;
     if (a.getAttribute('href') !== '#' && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return; // let new-tab clicks through
+    if (PROJECTS[+a.dataset.case] && PROJECTS[+a.dataset.case].ext) { Sound.click(); return; } // an outside link opens itself in a new tab
     e.preventDefault(); openCase(+a.dataset.case);
   });
   addEventListener('pageshow', (e) => { if (e.persisted) document.documentElement.classList.remove('is-leaving'); });
@@ -1011,12 +1012,13 @@
   const EMAIL = 'ux.darshan@gmail.com';
   const LINKS = { linkedin: 'https://www.linkedin.com/in/darshan-h-s/', behance: 'https://www.behance.net/darshanhs', medium: 'https://medium.com/@itsmedarshan2002', cv: 'Darshan-HS-Resume.pdf' }; // the PDF sits next to index.html
   const RESUME_SOON = 'Résumé coming soon. Until then, LinkedIn has the full story.';
+  const go = (url) => { const a = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener' }); document.body.appendChild(a); a.click(); a.remove(); };
   const ACT = {
     email: () => { try { navigator.clipboard && navigator.clipboard.writeText(EMAIL); } catch (e) { /* ignore */ } toast('Email copied. Opening your mail app…'); setTimeout(() => { location.href = 'mailto:' + EMAIL; }, 250); },
-    linkedin: () => LINKS.linkedin ? open(LINKS.linkedin, '_blank', 'noopener') : toast('LinkedIn link goes here: send it over and I will wire it up.'),
-    behance: () => LINKS.behance ? open(LINKS.behance, '_blank', 'noopener') : toast('Behance link goes here: send it over and I will wire it up.'),
-    medium: () => open(LINKS.medium, '_blank', 'noopener'),
-    cv: () => LINKS.cv ? open(LINKS.cv, '_blank', 'noopener') : toast(RESUME_SOON)
+    linkedin: () => go(LINKS.linkedin),
+    behance: () => go(LINKS.behance),
+    medium: () => go(LINKS.medium),
+    cv: () => go(LINKS.cv)
   };
   const keys = $$('#pad .key');
   keys.forEach((k) => {
@@ -1030,8 +1032,8 @@
     k.addEventListener('pointerdown', () => press(k));
     ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => k.addEventListener(ev, () => lift(k)));
     k.addEventListener('click', (e) => {
-      if (e.detail === 0) { press(k); setTimeout(() => lift(k), 120); } // keyboard Enter / Space
-      ACT[k.dataset.act]();
+      if (e.detail === 0) { press(k); setTimeout(() => lift(k), 120); } // keyboard Enter
+      if (k.dataset.act === 'email') { try { navigator.clipboard && navigator.clipboard.writeText(EMAIL); } catch (err) { /* ignore */ } toast('Email copied. Opening your mail app…'); }
     });
   });
   let contactInView = false;
@@ -1044,7 +1046,7 @@
   });
   addEventListener('keyup', (e) => {
     const k = keys.find((n) => n.dataset.k === e.key.toLowerCase()); if (!k || !k._kb) return;
-    k._kb = false; lift(k); ACT[k.dataset.act]();
+    k._kb = false; lift(k); k.click();
   });
   gsap.from('.keys .key', { y: -40, rotate: () => gsap.utils.random(-8, 8), opacity: 0, duration: 0.9, stagger: 0.08, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.keys-wrap', start: 'top 85%' }, onComplete: () => Sound.tick() });
 

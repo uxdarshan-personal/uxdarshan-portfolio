@@ -334,6 +334,7 @@ html, body { overflow-x: clip; }
 .keys-wrap { display: grid; justify-items: center; margin: 9vh 0 7vh; position: relative; z-index: 6; }
 .keys { display: flex; gap: clamp(8px, 1vw, 14px); }
 .key { --s: clamp(92px, 9.4vw, 138px); position: relative; width: var(--s); height: var(--s); padding: 0; border-radius: 18%; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 10px 12px rgba(40, 26, 6, .28)) drop-shadow(0 2px 3px rgba(40, 26, 6, .3)); }
+a.key { display: block; flex: none; color: inherit; text-decoration: none; -webkit-user-drag: none; }
 .key img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .key-house { position: absolute; inset: 0; }
 .key-cap { position: absolute; left: 10%; top: 9%; width: 80%; height: 80%; display: block; transform: translate3d(0, 0, 0) scale(1); transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), filter .16s ease-out; filter: drop-shadow(0 calc(var(--s) * .035) calc(var(--s) * .025) rgba(0, 0, 0, .55)); }
